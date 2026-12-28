@@ -1,0 +1,67 @@
+{
+	"license": "MIT",
+	"name": "@turystack/saga",
+	"description": "A lightweight Saga orchestrator for compensating transactions.",
+	"private": false,
+	"version": "1.1.0",
+	"type": "module",
+	"packageManager": "pnpm@10.12.3",
+	"sideEffects": false,
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:cov": "vitest run --coverage",
+		"lint": "biome lint ./src",
+		"format": "biome format --write ./src",
+		"check": "biome check ./src",
+		"check:fix": "biome check --write ./src",
+		"prepack": "pnpm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/turystack/saga.git"
+	},
+	"peerDependencies": {
+		"@turystack/nestjs-logger": "^1.2.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.4",
+		"@turystack/nestjs-logger": "^1.2.0",
+		"@vitest/coverage-v8": "^4.1.10",
+		"reflect-metadata": "^0.2.2",
+		"tsc-alias": "^1.9.1",
+		"typescript": "^7.0.2",
+		"vite": "^8.1.5",
+		"vitest": "^4.1.10"
+	},
+	"turystack": {
+		"catalog": {
+			"level": "when-needed",
+			"area": "API and data",
+			"purpose": "Undoes the steps already done when a later one fails",
+			"useWhen": "One operation writes in two systems that share no transaction, and the first write can be undone",
+			"instead": "Everything in the same database: a transaction",
+			"requires": "Nothing"
+		}
+	}
+}
